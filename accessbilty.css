@@ -1,0 +1,202 @@
+/*  الإعدادات العامة لثبات الفوتر والمحتوى  */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column; 
+    min-height: 100vh;
+    padding-top: 90px; /* مساحة للهيدر الثابت */
+    font-family: 'Cairo', sans-serif;
+    direction: rtl; 
+    background: #27256a;
+    color: white;
+    overflow-x: hidden;
+    font-size: 16px;
+}
+
+/*  الهيدر (القائمة العلوية)  */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #27256a;
+    display: flex;
+    flex-direction: row-reverse; 
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 2px solid silver;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.logo-container img {
+    width: 60px; 
+    height: auto;
+    display: block;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+/*  تنسيق النصوص في باقي الصفحات (إزاحة بسيطة)  */
+.text, .text p, section p {
+    font-size: 16px !important; 
+    line-height: 1.8;
+    margin: 15px 0;
+    text-align: right; 
+    padding: 0 25px; /* إزاحة بسيطة عن الحواف */
+    box-sizing: border-box;
+}
+
+/*  إعدادات صفحة "من نحن" الخاصة  */
+.title {
+    text-align: center; 
+    font-size: 24px;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.about-row {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* يخلي البوكس بالمنتصف */
+    position: relative; 
+    width: 100%;
+    min-height: 80px;
+    margin-bottom: 20px;
+    padding: 0 25px; 
+    box-sizing: border-box;
+}
+
+.about-label {
+    position: absolute;
+    right: 25px; /* يثبت "نحن فندق" على اليمين تماماً */
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.gray-box {
+    background-color: #d1d1d1;
+    color: black;
+    padding: 15px 60px;
+    font-size: 20px; 
+    font-weight: bold;
+    border-radius: 2px;
+    text-align: center;
+}
+
+.about-subtext {
+    font-size: 18px !important;
+    text-align: center !important; /* الفقرة تحت البوكس في المنتصف */
+    width: 100%;
+    margin-top: 20px;
+    line-height: 1.6;
+    padding: 0 25px;
+    box-sizing: border-box;
+}
+
+/* --- الصور --- */
+.hero img {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+/*  الفوتر (المربع السكني بالأسفل)  */
+footer {
+    background: #9e9e9e; 
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    color: #ffffff;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: auto; /* يدفعه لآخر الصفحة */
+}
+
+  /*  أكواد إمكانيات الوصول (Accessibility)*/
+
+/* 1. تمييز الروابط (أزرار المنيو العلوية وكل الروابط) */
+body.highlight-links a {
+    background-color: yellow !important;
+    color: blue !important;
+    font-weight: bold !important;
+    text-decoration: underline !important;
+    padding: 2px 5px !important;
+    border-radius: 3px !important;
+}
+
+/* 2. التباين العالي (العناوين فقط باللون الأصفر) */
+body.high-contrast {
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+
+body.high-contrast header, 
+body.high-contrast footer, 
+body.high-contrast .gray-box {
+    background-color: #000 !important;
+    border: 2px solid #fff !important;
+    color: #fff !important;
+}
+
+/* 3. تكبير الخط */
+body.larger-text, body.larger-text * {
+    font-size: 1.35rem !important;
+}
+
+/*  تنسيق زر وقائمة الوصول  */
+#accessibility-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+    z-index: 2000;
+    cursor: pointer;
+}
+
+#accessibility-menu {
+    display: none;
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    z-index: 1999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    color: black !important;
+    text-align: right;
+    min-width: 200px;
+}
+
+#accessibility-menu label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: bold;
+    color: black !important;
+    cursor: pointer;
+}
